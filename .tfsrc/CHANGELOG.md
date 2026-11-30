@@ -158,3 +158,26 @@ Found while agent "students" worked through every note and agent "professors" ch
 | 144 | 14 Blades & BEM | PS2 docx · all | no solutions / no quick-check answers provided | full worked solutions written; graph readings stated (Fig 1 at α = 8°: C_l ≈ 0.86, C_d ≈ 0.07; Fig 3 at α = 74°: C_L ≈ 0.61, C_D ≈ 0.83) | Note at top of Ex 14 |
 | 145 | 14 Blades & BEM | PS2 docx · Q6 | no air density given | ρ = 1.293 kg/m³ (from Q3); 1.225 gives 134 kN m | stated in solution |
 | 146 | 14 Blades & BEM | PS2 docx · Q3 | "lift and drag on the element… a reasonable average" | every element given the same δQ (221 N), only r varies; 14 elements at r = 3…29 m | stated in solution |
+
+## Weeks 9b–11a: Work to Heat (topics 17–20), 2026-11-30 (rows 147–163)
+All table values recomputed from the course property tables (`property_tables.pdf`, Çengel A-4…A-7, A-11…A-13) with a scripted parser and interpolation. Problem Sheet 4 had no worked solutions at the time of writing: our working is checked against its numerical answers (all agree).
+
+| # | Topic | Source (file · page) | Course material says | Notes now say | Why |
+|---|---|---|---|---|---|
+| 147 | 17 Heat pumps | 3.2 Derivation of COP · p3 eq (4) | COP = 1/(1 − T_H/T_L) | COP = 1/(1 − T_L/T_H) | ratio inverted on the final line; would give a negative COP. Previous line and all slides correct |
+| 148 | 17 Heat pumps | 1.2 / 1.3 slides · heat-pump reservoir diagram | Q_in labelled on the hot side, Q_out on the cold side; COP_HP = Q_out/W_in | Q_H (delivered to the hot reservoir), Q_L (taken from the cold) throughout | labels inconsistent with the words "outputs heat to a hot reservoir"; later lectures use Q_H, Q_L |
+| 149 | 17 Heat pumps | Live 1 · slide 48 | standard tariff 26.3 p/kWh | 26.4 p/kWh | fact file and the 3.56 breakeven both use 26.4 |
+| 150 | 17 Heat pumps | Live 1 · slides 53, 55 | "lifetime cost … ground-source heat pump" | air-source heat pump | the task and numbers are for the ASHP |
+| 151 | 17 Heat pumps | PS4 · Q3(b) | "minimum mass flow rate of lake water" = 0.79 kg/s | 0.79 kg/s kept; Note that it is the reversible-case flow (a real heat pump draws less heat from the lake) | wording |
+| 152 | 18 Property tables | 2.3 Property Tables 2 · p16, p18 | v_f = 0.0007473; x = 0.16; h = 64 kJ/kg | v_f = 0.0007437; x = 0.157; h = 64 kJ/kg (65 with the rounded 0.16) | table value; answer uses unrounded x |
+| 153 | 18 Property tables | 2.4 Property Tables 3 · p15 | interpolation table column headed "h_g (sat. liquid)" | h_f | it is the saturated-liquid enthalpy |
+| 154 | 18 Property tables | PS2 solutions · Q1(a) | u_fg = 160.91 kJ/kg | 160.81 kJ/kg | Table A-12 at 600 kPa; x = 0.49 unchanged |
+| 155 | 18 Property tables | PS2 solutions · Q1(d) answer table | x = 0.26 | x = 0.27 | the solution's own working and the quick check give 0.27 |
+| 156 | 18 Property tables | PS2 solutions · Q1(e) | P_sat @ 70 °C = 47.416 kPa | 31.20 kPa | 47.416 kPa is P_sat at 80 °C; conclusion (compressed liquid) unchanged |
+| 157 | 18 Property tables | PS2 solutions · Q2 | x rounded to 0.61 → Δu = −111.2 kJ/kg | x = 0.614 → Δu = −110.5 kJ/kg (ΔU = −11 050 kJ total) | premature rounding; question says "total" but asks kJ/kg |
+| 158 | 18 Property tables | PS2 solutions · Q5(b) | "At T₁ = 10 °C, P_sat = 200 kPa" | T₁ = −10 °C | typo (P_sat @ −10 °C = 200.74 kPa) |
+| 159 | 19 VCR cycle | 4.2 Linking Processes · p10–12 | h₁ = h_g @ 320 kPa = 197 kJ/kg | 251.88 kJ/kg | Table A-12 (slide's own data line says h = 252); Q̇_H = 2.6 kW unaffected |
+| 160 | 19 VCR cycle | PS3 solutions · Q1 | "phase and enthalpy of R-134a" | steam | wrong fluid named |
+| 161 | 19 VCR cycle | PS3 solutions · Q3 | state 2 from "Table A-13" | Table A-6 (steam) | wrong table named |
+| 162 | 19 VCR cycle | PS3 solutions · Q6(d) | W_min = Q̇_H/COP_max with T_L = 25 °C (space), T_H = 60 °C (geothermal water) → 0.74 kW | 0.74 kW shown as the course answer + Warning: the source is hotter than the sink, so a reversible device needs no work (minimum power = 0) | reservoir temperatures swapped |
+| 163 | 20 Actual cycle | PS4 · Q4 | data: h_g @ 240 kPa = 244, s_g = 0.9222, h_f @ 1600 kPa = 134 (rounded, another table edition); COP = 3.29 | sheet data used as instructed; COP = 3.28 carried precisely; Note gives the course-table values (247.28, 0.9346, 135.93) | rounding / data source |

@@ -19,7 +19,7 @@ localStorage `app_subject` (`"esa"` | `"tf"`).
 - **Thermofluids** (`tf`): Resources reuses the Eng Sci A lecture-notes page (topic keys start `tf_`,
   progress stored under the `thermo_` prefix); Formula Books is an A4 booklet (`_tfBookHtml`) compiled from every
   `eq` table and tagged `disp` equation plus `.tfsrc/formula_book.js` (assumptions / "spot it" per topic);
-  Today/Progress/Test/Review/search are subject-aware (areas found/pipe/comp/wind/batt — wind = Mechanical Energy Conversion, batt = Batteries, added for weeks 7–9; the Test page has an AREA picker for Thermofluids; storage `thermo_<area>_*`,
+  Today/Progress/Test/Review/search are subject-aware (areas found/pipe/comp/wind/batt/heat — wind = Mechanical Energy Conversion, batt = Batteries, added for weeks 7–9; heat = Work to Heat (heat pumps, property tables, vapour-compression cycle), weeks 9b–11a, colour --tf6; the Test page has an AREA picker for Thermofluids; storage `thermo_<area>_*`,
   `tf_exam_date`, `tf_plan_v1`, `tf_score_history`; test bank `.tfsrc/bank.js`). Play is still a placeholder.
   Accent colour is `--tf` / `--tf-tint` / `--tf-line`. Areas: `_tfAreas()`. (Its Formula Books tab is now the fbook/ builder — see below.)
 
