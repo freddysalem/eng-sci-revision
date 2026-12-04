@@ -89,6 +89,14 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path); q = parse_qs(u.query); uid = self.me(); b = self.body()
         if u.path == '/rest/v1/app_settings' and uid and PROFILES.get(uid, {}).get('is_admin'):
             SETTINGS[q['key'][0][3:]] = b['value']; return self.out(204)
+        if u.path == '/rest/v1/progress':   # conditional save: user_id=eq.X&updated_at=eq.T (compared as timestamps)
+            from datetime import datetime
+            ts = lambda v: datetime.fromisoformat(v.replace('Z', '+00:00')).timestamp()
+            r = PROGRESS.get(uid) if uid and 'user_id' in q and q['user_id'][0] == 'eq.' + uid else None
+            if r and 'updated_at' in q and abs(ts(r['updated_at']) - ts(q['updated_at'][0][3:])) > 5e-4: r = None
+            if r and not ok(uid): return self.out(403, {'message': 'new row violates row-level security policy'})
+            if r: r.update({k: v for k, v in b.items() if k in ('data', 'updated_at')})
+            return self.out(200, [{'updated_at': r['updated_at']}] if r else [])
         self.out(403, {})
     def do_GET(self):
         u = urlparse(self.path); q = parse_qs(u.query); uid = self.me()
